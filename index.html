@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sociedad Fanáticos - Evento Principal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #007bff;
+      --amarillo: #ffcc00;
+      --oscuro: #1a1a1a;
+      --claro: #f9f9f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--claro);
+      color: var(--oscuro);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--azul), var(--amarillo));
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .invitacion {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .invitacion img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+      margin: 1rem 0;
+    }
+
+    .contador {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+      color: var(--azul);
+    }
+
+    .cronograma {
+      padding: 2rem;
+      background-color: #fff;
+    }
+
+    .cronograma h2 {
+      color: var(--azul);
+      margin-bottom: 1rem;
+    }
+
+    .cronograma ul {
+      list-style: none;
+    }
+
+    .cronograma li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .video-youtube {
+      margin: 2rem auto;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .video-youtube iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background-color: var(--oscuro);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    video, audio {
+      margin-top: 1rem;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sociedad Fanáticos</h1>
+    <p>Invitación al gran evento folclórico</p>
+  </header>
+
+  <section class="invitacion">
+    <h2>¡Estás cordialmente invitado!</h2>
+    <p>Acompáñanos el 15 de septiembre de 2025 a las 6:00 p. m.</p>
+    <img src="invitacion.jpg" alt="Imagen del evento" />
+    <audio controls>
+      <source src="musica-folclorica.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+    <video controls>
+      <source src="presentacion.mp4" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+    <div class="contador" id="contador"></div>
+
+    <div class="video-youtube">
+      <h3>Conoce más sobre nuestro folclore</h3>
+      <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/kafiZDwyz0k?start=60"
+        title="Video de YouTube"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="cronograma">
+    <h2>Cronograma de Actividades</h2>
+    <ul>
+      <li>3:00 p.m. - Pasacalles con trajes típicos</li>
+      <li>4:00 p.m. - Presentación de danzas folclóricas</li>
+      <li>5:00 p.m. - Taller de música andina</li>
+      <li>6:00 p.m. - Evento principal con espectáculo cultural</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sociedad Fanáticos. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const eventoFecha = new Date("September 15, 2025 18:00:00").getTime();
+    const contador = document.getElementById("contador");
+
+    const actualizarContador = () => {
+      const ahora = new Date().getTime();
+      const diferencia = eventoFecha - ahora;
+
+      if (diferencia <= 0) {
+        contador.innerHTML = "¡El evento ha comenzado!";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      contador.innerHTML = `Faltan ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos`;
+    };
+
+    setInterval(actualizarContador, 1000);
+  </script>
+</body>
+</html>
